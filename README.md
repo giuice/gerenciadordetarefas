@@ -1,8 +1,33 @@
 # 📚 Task Manager v2.0 - Documentation Index
 
-## Welcome to Task Manager v2.0! 
+## Welcome to Task Manager v2.0!
 
 This folder contains a fully enhanced task manager with pause/resume functionality.
+
+---
+
+## ⚡ React + Tailwind Migration (2026)
+
+This project now runs as a Vite + React app with Tailwind CSS.
+
+### Development
+
+1. Install dependencies:
+	 - `npm install`
+2. Start dev server:
+	 - `npm run dev`
+
+### Build & Preview
+
+- Build:
+	- `npm run build`
+- Preview:
+	- `npm run preview`
+
+### Migration Notes
+
+- LocalStorage key remains `taskManagerTasks`.
+- Existing tasks without `active` are auto-migrated to `active=true`.
 
 ---
 
@@ -70,26 +95,23 @@ This folder contains a fully enhanced task manager with pause/resume functionali
 ## 🔧 Application Files
 
 ### [index.html](index.html)
-- HTML structure
-- Filter buttons (now 4 instead of 3)
-- Statistics panel (now includes paused count)
-- Fully accessible markup
+- Vite entry point (mounts React app)
 
-### [script.js](script.js)
-- Core application logic
-- TaskManager class
-- Pause/Resume functionality (NEW)
-- Event handlers
-- localStorage integration
-- Backward compatibility
+### [src/App.jsx](src/App.jsx)
+- Core application layout
+- Task creation, filtering, and search wiring
 
-### [styles.css](styles.css)
-- Dark mode theme
-- Responsive design
-- Paused task styling (NEW)
-- Pause button styles (NEW)
-- CSS variables for theming
-- Smooth transitions
+### [src/components](src/components)
+- UI components (TaskList, TaskItem, Filters, SearchBar, Stats, EmptyState)
+
+### [src/hooks/useTasks.js](src/hooks/useTasks.js)
+- Task CRUD + LocalStorage persistence
+
+### [src/utils/storage.js](src/utils/storage.js)
+- LocalStorage adapter and migration
+
+### [src/styles/index.css](src/styles/index.css)
+- Tailwind base styles and focus/contrast tokens
 
 ---
 
@@ -164,14 +186,14 @@ Instead of only Active or Completed, tasks can now be:
 
 ### For Developers
 1. Read **[IMPLEMENTATION_SUMMARY.md](IMPLEMENTATION_SUMMARY.md)** (10 min)
-2. Review [script.js](script.js) (20 min)
+2. Review [src/App.jsx](src/App.jsx) and [src/hooks/useTasks.js](src/hooks/useTasks.js)
 3. Check **[CODE_REFERENCE.md](CODE_REFERENCE.md)** for API details
-4. Test in browser console
+4. Run the dev server and test interactions manually
 
 ### For Integration
-1. Copy `index.html`, `script.js`, `styles.css`
-2. Reference **[CODE_REFERENCE.md](CODE_REFERENCE.md)** for API
-3. Check **[FEATURE_IMPROVEMENTS.md](FEATURE_IMPROVEMENTS.md)** for data structure
+1. Install dependencies and run `npm run build`
+2. Serve the production build from `dist/`
+3. Reference **[CODE_REFERENCE.md](CODE_REFERENCE.md)** for API
 
 ---
 

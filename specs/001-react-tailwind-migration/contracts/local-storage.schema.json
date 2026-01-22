@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TaskManager LocalStorage Schema",
+  "type": "array",
+  "description": "Stored under key taskManagerTasks",
+  "items": {
+    "type": "object",
+    "required": ["id", "text", "completed", "active", "createdAt"],
+    "properties": {
+      "id": { "type": "string" },
+      "text": { "type": "string", "minLength": 1 },
+      "completed": { "type": "boolean" },
+      "active": { "type": "boolean" },
+      "createdAt": { "type": "number" }
+    },
+    "additionalProperties": true
+  }
+}
